@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ category['name'] }} · Glane{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="back-row">
+    <a href="{{ url_for('home') }}" style="color:#212922;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#212922" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </a>
+    <div class="title">{{ category['name'] }}</div>
+  </div>
+  <div class="subtitle">Pick where you're ready to start.</div>
+
+  <div class="content">
+    <div class="subcat-list">
+      {% for s in subcats %}
+      <a class="subcat-card" href="{{ url_for('brand_browse', category_slug=category['slug'], subcategory_slug=s['slug']) }}">
+        <div>
+          <div class="name">{{ s['name'] }}</div>
+          <div class="count">{{ s['brand_count'] }} brand{{ '' if s['brand_count'] == 1 else 's' }}</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#948F7C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% with active = 'categories' %}{% include "_nav.html" %}{% endwith %}
+</div>
+{% endblock %}

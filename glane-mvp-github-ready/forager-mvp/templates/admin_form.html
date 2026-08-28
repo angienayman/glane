@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ 'Edit' if brand else 'New' }} Brand · Glane Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="admin-wrap">
+  <h1 style="font-family:'Lora',serif;">{{ 'Edit' if brand else 'New' }} brand</h1>
+  <p><a href="{{ url_for('admin_list') }}">&larr; Back to list</a></p>
+  <form class="admin-form" method="post">
+    <label>Name
+      <input name="name" required value="{{ brand['name'] if brand else '' }}">
+    </label>
+    <label>Slug (used in the URL, e.g. hearth-and-honey)
+      <input name="slug" required value="{{ brand['slug'] if brand else '' }}">
+    </label>
+    <label>Subcategory
+      <select name="subcategory_id" required>
+        {% for s in subcats %}
+        <option value="{{ s['id'] }}" {{ 'selected' if brand and brand['subcategory_id'] == s['id'] }}>{{ s['name'] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Price tier
+      <select name="price_tier">
+        {% for tier in ['$', '$$', '$$$'] %}
+        <option {{ 'selected' if brand and brand['price_tier'] == tier }}>{{ tier }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Brand website URL (affiliate link)
+      <input name="url" required value="{{ brand['url'] if brand else '' }}">
+    </label>
+    <label>Badges (comma-separated)
+      <input name="badges" value="{{ brand['badges'] if brand else '' }}">
+    </label>
+    <label>Promo text (leave blank if none)
+      <input name="promo_text" value="{{ brand['promo_text'] if brand and brand['promo_text'] else '' }}">
+    </label>
+    <label>Why it's clean (shown on the detail page)
+      <textarea name="why_clean" rows="3">{{ brand['why_clean'] if brand else '' }}</textarea>
+    </label>
+
+    <div style="border-top:1px solid #E6DFC9; padding-top:10px; font-weight:700; font-size:13px;">Glane Score pillars (0–100)</div>
+    <label>Ingredient Integrity
+      <input name="ingredient_integrity" type="number" min="0" max="100" required value="{{ brand['ingredient_integrity'] if brand else '' }}">
+    </label>
+    <label>Material &amp; Sourcing
+      <input name="material_sourcing" type="number" min="0" max="100" required value="{{ brand['material_sourcing'] if brand else '' }}">
+    </label>
+    <label>Transparency
+      <input name="transparency" type="number" min="0" max="100" required value="{{ brand['transparency'] if brand else '' }}">
+    </label>
+    <label>Community Trust
+      <input name="community_trust" type="number" min="0" max="100" required value="{{ brand['community_trust'] if brand else '' }}">
+    </label>
+    <label>Accessibility
+      <input name="accessibility" type="number" min="0" max="100" required value="{{ brand['accessibility'] if brand else '' }}">
+    </label>
+
+    <div style="border-top:1px solid #E6DFC9; padding-top:10px; font-weight:700; font-size:13px;">Community ratings (optional — leave blank until reviews launch)</div>
+    <label>Average rating (0–5)
+      <input name="rating_avg" type="number" step="0.1" min="0" max="5" value="{{ brand['rating_avg'] if brand and brand['rating_avg'] else '' }}">
+    </label>
+    <label>Rating count
+      <input name="rating_count" type="number" min="0" value="{{ brand['rating_count'] if brand else 0 }}">
+    </label>
+
+    <div class="admin-actions">
+      <button class="btn" type="submit">{{ 'Save changes' if brand else 'Create brand' }}</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Glane Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="admin-wrap">
+  <h1 style="font-family:'Playfair Display',serif;">Glane Admin — Brands</h1>
+  <div class="admin-banner">No login is required to reach this page. Add authentication before deploying anywhere public.</div>
+  <p>
+    <a class="btn" href="{{ url_for('admin_new') }}">+ Add brand</a>
+    &nbsp;
+    <a href="{{ url_for('admin_suggestions') }}">Review brand suggestions &rarr;</a>
+  </p>
+  <table class="admin-table">
+    <tr>
+      <th>Name</th><th>Subcategory</th><th>Price</th><th>Glane Score</th><th>Tier</th><th>Promo</th><th></th>
+    </tr>
+    {% for b in brands %}
+    <tr>
+      <td>{{ b['name'] }}</td>
+      <td>{{ b['sub_name'] }}</td>
+      <td>{{ b['price_tier'] }}</td>
+      <td>{{ b['score'] }}</td>
+      <td style="color:{{ b['tier_color'] }}; font-weight:700;">{{ b['tier_name'] }}</td>
+      <td>{{ b['promo_text'] or '—' }}</td>
+      <td>
+        <a href="{{ url_for('admin_edit', brand_id=b['id']) }}">Edit</a>
+        &nbsp;·&nbsp;
+        <form method="post" action="{{ url_for('admin_delete', brand_id=b['id']) }}" style="display:inline" onsubmit="return confirm('Delete {{ b['name'] }}?');">
+          <button type="submit" style="border:none; background:none; color:#A8532F; cursor:pointer; font-size:13px; padding:0;">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+</body>
+</html>

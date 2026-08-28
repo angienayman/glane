@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Suggest a Brand · Glane{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="back-row">
+    <a href="{{ url_for('home') }}" style="color:#212922;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#212922" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </a>
+    <div class="title">Suggest a Brand</div>
+  </div>
+  <div class="subtitle">Know a clean brand we're missing? Tell us — every suggestion is researched and scored honestly before it goes live.</div>
+
+  <div class="content">
+    {% if submitted %}
+    <div class="card suggest-thanks">
+      <div class="icon-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B6B45" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+      </div>
+      <div class="serif" style="font-size:17px; font-weight:700;">Thanks — it's in the queue.</div>
+      <div style="font-size:12.5px; line-height:1.5; color:var(--ink-muted); max-width:280px;">We don't add brands automatically. This goes to review, gets researched the same way every brand here does, and only shows up once it's honestly scored.</div>
+      <a href="{{ url_for('suggest_brand') }}" class="btn outline" style="margin-top:6px;">Suggest another</a>
+    </div>
+    {% else %}
+    <div class="eyebrow">Not added automatically</div>
+    <div class="card" style="background:var(--surface-sage); border-color:transparent;">
+      <div style="font-size:12.5px; line-height:1.6; color:var(--ink);">Every brand on Glane is individually researched — real sourcing, real testing claims, real reviews — before it's scored and published. Suggestions go into a review queue first; nothing gets added just because it was submitted.</div>
+    </div>
+
+    <form class="suggest-form" method="post" action="{{ url_for('suggest_brand') }}">
+      <label>
+        Brand name
+        <input type="text" name="brand_name" required placeholder="e.g. Wildroot Provisions">
+      </label>
+      <label>
+        Website URL <span class="optional">(optional, but helps us research faster)</span>
+        <input type="url" name="url" placeholder="https://">
+      </label>
+      <label>
+        Which category do you think it fits? <span class="optional">(optional)</span>
+        <select name="category_hint">
+          <option value="">Not sure</option>
+          {% for cat in categories %}
+          <option value="{{ cat['name'] }}">{{ cat['name'] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Why do you think it's clean? <span class="optional">(optional)</span>
+        <textarea name="note" placeholder="Anything you know about sourcing, testing, or certifications is helpful."></textarea>
+      </label>
+      <button type="submit" class="btn block">Submit for review</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% with active = 'home' %}{% include "_nav.html" %}{% endwith %}
+</div>
+{% endblock %}

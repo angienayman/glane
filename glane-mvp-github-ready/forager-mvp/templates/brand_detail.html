@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}{{ brand['name'] }} · Glane{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="header">
+    <a href="javascript:history.back()" style="color:#212922;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#212922" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="content" style="padding-top:0;">
+
+    <div style="display:flex; align-items:center; gap:14px;">
+      <div style="width:56px; height:56px; border-radius:28px; background:#E4EEDB; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
+        <div class="serif" style="font-size:23px; font-weight:700; color:#24402C;">{{ brand['name'][0] }}</div>
+      </div>
+      <div>
+        <div class="serif" style="font-size:21px; font-weight:700;">{{ brand['name'] }}</div>
+        <div class="section-sub">{{ brand['sub_name'] }} · {{ brand['price_tier'] }}</div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; align-items:center; gap:14px;">
+      {% if brand['rating_avg'] %}
+      <div class="serif" style="font-size:32px; font-weight:700;">{{ brand['rating_avg'] }}</div>
+      <div>
+        <div style="font-size:12px; color:#676B5C;">{{ brand['rating_count'] }} reviews</div>
+      </div>
+      {% else %}
+      <div class="not-rated">Not yet rated — newly added to Glane.</div>
+      {% endif %}
+      <div style="margin-left:auto; font-size:11px; font-weight:700; color:#24402C; background:#E4EEDB; padding:6px 10px; border-radius:10px; text-align:center;">#{{ rank }} in<br>{{ brand['sub_name'] }}</div>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        {{ m.score_ring(brand['score'], brand['tier_color'], size=64, stroke=6, font_size=18) }}
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="font-size:13.5px; font-weight:700;">Glane Score</div>
+            <div class="tier-pill" style="color:{{ brand['tier_color'] }}; background:{{ brand['tier_color'] }}22;">{{ brand['tier_name'] }}</div>
+          </div>
+          <div style="font-size:11.5px; line-height:1.5; color:#676B5C;">Our proprietary read on ingredients, sourcing, transparency, community trust &amp; accessibility.</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px; border-top:1px solid #E6DFC9; padding-top:14px;">
+        {% set labels = {'ingredient_integrity': 'Ingredient Integrity', 'material_sourcing': 'Material & Sourcing', 'transparency': 'Transparency', 'community_trust': 'Community Trust', 'accessibility': 'Accessibility'} %}
+        {% for key, label in labels.items() %}
+        {% set val = brand['pillars'][key] %}
+        <div class="bar-row">
+          <div class="label">{{ label }}{% if weights.get(key, 0) == 0 %} <span style="opacity:.5;">(n/a)</span>{% endif %}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:{{ val or 0 }}%;"></div></div>
+          <div class="value">{{ val if val is not none else '—' }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if brand['verification_note'] %}
+    <div class="verify-flag">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A8532F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px;"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.6 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></svg>
+      <div>{{ brand['verification_note'] }}</div>
+    </div>
+    {% endif %}
+
+    <div>
+      <div class="section-title">Why it's clean</div>
+      <div class="card why-card" style="margin-top:10px;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3B6B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto; margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+        <div style="font-size:12.5px; line-height:1.5; color:#676B5C;">{{ brand['why_clean'] }}</div>
+      </div>
+    </div>
+
+    {% if brand['promo_text'] %}
+    <div class="promo-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A5A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.3 12.7 20.2a2 2 0 0 1-2.8 0l-6-6a2 2 0 0 1 0-2.8L11.8 3.5a2 2 0 0 1 1.4-.6H19a1.6 1.6 0 0 1 1.6 1.6v6.4a2 2 0 0 1-.6 1.4Z"/><circle cx="16" cy="7.5" r="1.3" fill="#8A5A24" stroke="none"/></svg>
+      {{ brand['promo_text'] }}
+    </div>
+    {% endif %}
+
+    <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+      <a class="btn block" href="{{ brand['url'] }}" target="_blank" rel="noopener noreferrer sponsored">
+        Visit {{ brand['name'] }}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FAF6EC" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+      <div class="affiliate-note">Affiliate link</div>
+    </div>
+
+    <div class="empty-state" style="padding:8px 0;">
+      {% if not brand['rating_avg'] %}Reviews aren't live yet — coming once Glane has real users. {% endif %}This brand ranks #{{ rank }} in {{ brand['sub_name'] }} by Glane Score today.
+    </div>
+
+  </div>
+
+  {% with active = 'categories' %}{% include "_nav.html" %}{% endwith %}
+</div>
+{% endblock %}

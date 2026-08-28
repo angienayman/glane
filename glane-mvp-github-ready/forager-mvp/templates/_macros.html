@@ -1,0 +1,14 @@
+{% macro score_ring(score, color, size=40, stroke=4, font_size=11) %}
+{% set r = (size - stroke) / 2 %}
+{% set c = 2 * 3.14159265 * r %}
+{% set dash = (score / 100) * c %}
+<div class="score-ring-wrap" style="width:{{ size }}px; height:{{ size }}px;">
+  <svg width="{{ size }}" height="{{ size }}" viewBox="0 0 {{ size }} {{ size }}">
+    <circle cx="{{ size/2 }}" cy="{{ size/2 }}" r="{{ r }}" fill="none" stroke="#E6DFC9" stroke-width="{{ stroke }}"/>
+    <circle cx="{{ size/2 }}" cy="{{ size/2 }}" r="{{ r }}" fill="none" stroke="{{ color }}" stroke-width="{{ stroke }}" stroke-linecap="round" stroke-dasharray="{{ '%.1f'|format(dash) }} {{ '%.1f'|format(c) }}" transform="rotate(-90 {{ size/2 }} {{ size/2 }})"/>
+  </svg>
+  <div class="num" style="font-size:{{ font_size }}px;">{{ score }}</div>
+</div>
+{% endmacro %}
+
+{% macro price_dots(tier) %}{{ tier }}{% endmacro %}
