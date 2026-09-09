@@ -61,17 +61,21 @@ gradients, no default shadcn look).
 - Every hardcoded color in the templates was swept and reassigned to the new
   token set — nothing is still on the old `#FBF7EE`/`#2A2620`/`#B8552E`
   palette.
-- **Logo:** an inline SVG in `templates/home.html`'s `.brand-lockup` block —
-  a hand-inked leaf mark (deliberately uneven strokes and an asymmetric
-  outline, not a clean geometric icon) next to "Forager" set in Playfair
-  Display, styled with `.brand-wordmark` in `static/css/style.css`. This is
-  the original leaf-and-serif mark from the very first clickable prototype,
-  restored and redrawn in the current forest-green/sage palette (it happened
-  to already use `#24402C`, an exact match for the current `--forest-700`
-  token). A different mark — a hand-inked sun/moon ring over a water
-  reflection, paired with "Glane" in a different serif — was built
-  specifically for the brief "Glane" rename and has been removed along with
-  it; it doesn't apply to "Forager" and there's nothing left referencing it.
+- **Logo:** a two-leaf sprig mark, `static/img/logo-sprig.png`, referenced
+  from `templates/home.html`'s `.brand-lockup` block next to "Forager" set
+  in Playfair Display, styled with `.brand-wordmark` /
+  `.logo-sprig` in `static/css/style.css`. This replaced an earlier
+  hand-inked single-leaf SVG that didn't match the brand reference the user
+  provided; several attempts to redraw that reference as SVG (matching its
+  leaf silhouette, the U-shaped vein cutouts, the tapered stem) came close
+  but kept drifting from the source, so the actual reference image was used
+  instead — cropped to just the icon and given a transparent background
+  (`static/img/logo-lockup.png` holds the full icon+wordmark version at
+  600×600, useful for a future hero/splash placement or favicon source). A
+  different mark — a hand-inked sun/moon ring over a water reflection,
+  paired with "Glane" in a different serif — was built specifically for the
+  brief "Glane" rename and has been removed along with it; it doesn't apply
+  to "Forager" and there's nothing left referencing it.
 - **Category icons:** the four category tiles (Food/Household/Personal
   Care/Clothing) were redrawn as clean single-concept line icons — leaf,
   spray bottle, droplet, hanger — replacing a generic icon set where the
