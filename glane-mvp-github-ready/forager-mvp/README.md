@@ -1,19 +1,25 @@
-# Glane MVP
+# Forager MVP
 
-**Renamed from "Forager."** "Forager" turned out to be a crowded name for
-this space — a funded, Danone-backed CPG brand (Forager Project), an
-existing "Forager" botanical-discovery app that launched the same year, no
-available `.com`/`.app` domain, and multiple unrelated registered FORAGER
-trademarks. **Glane** — from the French *glaner*, "to glean," the same
-"gather what's worth keeping" idea — cleared a quick trademark/domain check
-with no conflicts found in this space, so the app, the scoring model, and
-every page were renamed. This was a fast web-search-based check, not a
-formal attorney-run clearance search — do that before this goes anywhere
-public.
+**Branding history.** The app launched as "Forager," was briefly renamed to
+"Glane" after a trademark/domain check turned up a crowded name in this
+space (a funded, Danone-backed CPG brand called Forager Project, an
+existing same-year "Forager" botanical-discovery app, no available
+`.com`/`.app` domain, and multiple unrelated registered FORAGER
+trademarks), and has since been renamed back to **Forager** by direct
+request — the crowded-name concerns above are still real and worth
+resolving with a proper trademark/domain search before this goes anywhere
+public, but "Forager" is the name in use in this codebase now. Every page,
+the scoring model (`forager_score.py`), and the header logo were reverted
+along with the name; the logo returned to the original hand-drawn leaf mark
+from the very first prototype (redrawn in the current color palette) rather
+than the sun/moon mark built specifically for "Glane." The one thing that
+was never touched either way: the SQLite file has stayed named `forager.db`
+throughout, so anyone running the app locally never lost data across either
+rename — it's an internal filename with no user-facing exposure.
 
-A working (not just a mockup) first slice of Glane: browse **all four**
+A working (not just a mockup) first slice of Forager: browse **all four**
 categories — Food, Household, Personal Care, and Clothing — on the web, see
-brands scored with the real Glane Score formula, and click through to real
+brands scored with the real Forager Score formula, and click through to real
 brand sites via affiliate-style links. Reviews are intentionally not built
 yet (see "What's deliberately left out" below).
 
@@ -23,7 +29,7 @@ sufficiently-researched real candidate yet (Raw Dairy) is seeded empty rather
 than filled with fiction. See "Where the brand data comes from" below for
 sourcing and honesty caveats.
 
-Users can also suggest a brand Glane is missing directly from the home
+Users can also suggest a brand Forager is missing directly from the home
 page — see "Suggest a brand" below for how that review queue works.
 
 ## Visual design system
@@ -35,7 +41,7 @@ distinct from typical "vibe-coded" AI-app defaults (no generic purple
 gradients, no default shadcn look).
 
 - **Typography:** Playfair Display (serif, headlines/wordmark/brand names —
-  high-contrast strokes, ball terminals, matches the Glane logo mark) +
+  high-contrast strokes, ball terminals, matches the Forager logo mark) +
   Work Sans (sans, body/UI — unchanged from before).
 - **Color:** a refined version of the original nature palette — warm cream
   surfaces (`#FAF6EC` / `#FDF1DA`), soft sage tints for section bands
@@ -51,21 +57,21 @@ gradients, no default shadcn look).
   sections.
 - **Components:** cards moved to thin hairline borders + larger radii
   (18–20px) instead of heavier shadows, pill-shaped buttons, tier/badge
-  colors re-mapped to the new palette (`glane_score.py`'s `TIERS` list).
+  colors re-mapped to the new palette (`forager_score.py`'s `TIERS` list).
 - Every hardcoded color in the templates was swept and reassigned to the new
   token set — nothing is still on the old `#FBF7EE`/`#2A2620`/`#B8552E`
   palette.
-- **Logo:** `static/img/logo-wordmark.png` is a from-scratch mark built in
-  code (no Canva reference exists for "Glane" specifically). It pairs a
-  hand-inked sun/moon ring — deliberately irregular rather than a perfect
-  circle, sitting on a gently uneven horizon line with a soft, fading water
-  reflection underneath — with "Glane" set in Utopia, a warm humanist serif,
-  mixed case rather than tracked-out caps. Earlier passes used a precise
-  geometric circle-over-horizon and a formal wide-tracked all-caps wordmark;
-  both read as corporate/financial (a common motif in bank and insurance
-  branding) rather than lifestyle, so the mark was loosened into something
-  more hand-crafted and the type warmed up. A small soft gold droplet sits
-  above the "a," echoing the water motif.
+- **Logo:** an inline SVG in `templates/home.html`'s `.brand-lockup` block —
+  a hand-inked leaf mark (deliberately uneven strokes and an asymmetric
+  outline, not a clean geometric icon) next to "Forager" set in Playfair
+  Display, styled with `.brand-wordmark` in `static/css/style.css`. This is
+  the original leaf-and-serif mark from the very first clickable prototype,
+  restored and redrawn in the current forest-green/sage palette (it happened
+  to already use `#24402C`, an exact match for the current `--forest-700`
+  token). A different mark — a hand-inked sun/moon ring over a water
+  reflection, paired with "Glane" in a different serif — was built
+  specifically for the brief "Glane" rename and has been removed along with
+  it; it doesn't apply to "Forager" and there's nothing left referencing it.
 - **Category icons:** the four category tiles (Food/Household/Personal
   Care/Clothing) were redrawn as clean single-concept line icons — leaf,
   spray bottle, droplet, hanger — replacing a generic icon set where the
@@ -73,7 +79,7 @@ gradients, no default shadcn look).
   earlier iteration, not an intentional metaphor).
 
 All source of truth for colors is in `static/css/style.css`'s `:root`
-block plus `glane_score.py`'s `TIERS` list — change the design system by
+block plus `forager_score.py`'s `TIERS` list — change the design system by
 editing those two places.
 
 ## Why Flask + SQLite, not Next.js/React
@@ -86,7 +92,7 @@ genuinely *runnable* app right now rather than an empty scaffold. It is a
 legitimate MVP stack on its own merits (fast to build, one process, zero
 external services to provision) — but if you want this on Next.js/React
 long-term, the page templates and CSS translate directly (each `templates/*.html`
-maps 1:1 to a page/route, `glane_score.py` and `database.py` are the parts
+maps 1:1 to a page/route, `forager_score.py` and `database.py` are the parts
 worth porting as-is), and a fresh session with normal internet access can
 scaffold that for you.
 
@@ -99,7 +105,7 @@ python app.py
 
 Then open http://127.0.0.1:5050. The database (`forager.db`) is created and
 seeded automatically on first run with all four categories active — Food (12
-subcategories), Household (4), Personal Care (6), and Clothing (1) — 85 real
+subcategories), Household (4), Personal Care (8), and Clothing (1) — 133 real
 brands total. One subcategory (Raw Dairy) is seeded empty to show the
 empty-subcategory state, rather than filled with fiction — see "Where the
 brand data comes from" below.
@@ -143,9 +149,9 @@ anywhere in the seed data. By subcategory:
   HU Kitchen, Seven Sundays, Simple Mills, LesserEvil, Quinn, Siete Family
   Foods.
 - **Food › No Seed Oils** (1) — Primal Kitchen.
-- **Food › Supplements** (9) — Lineage Provisions, Cowboy Colostrum, Pasture
+- **Food › Supplements** (10) — Lineage Provisions, Cowboy Colostrum, Pasture
   Brothers, Prima, Puori, Taylor Dukes Wellness, Arrae, Cymbiotika, Just
-  Ingredients.
+  Ingredients, Biohacking Bestie (see "Three brands named directly" below).
 - **Food › Protein Powders** (2) — Equip, Promix Nutrition.
 - **Food › Protein** (2) — Wild Pastures, Amylu.
 - **Food › Beverages** (4) — Pique Tea, Olipop, Poppi, Spindrift.
@@ -165,19 +171,75 @@ anywhere in the seed data. By subcategory:
   below its flagship Concentrate: EWG rates it "B," not the "Verified"
   status its top products hold.)
 - **Household › Medications** (new subcategory, 1) — Genexa.
-- **Personal Care › Skin Care** (9) — Ursa Major, Three Ships Beauty, Earth
+- **Personal Care › Skin Care** (24) — Ursa Major, Three Ships Beauty, Earth
   Harbor Naturals, A'del Natural Cosmetics, Primally Pure, Native, Rowe
-  Casa Organics, Earthley, Nimi.
-- **Personal Care › Hair Care** (10) — Attitude, Ursa Major, Sienna
-  Naturals, Nécessaire, Roz, Prose, Curlsmith, VERB, AG Care, Monat. (Its
-  one fictional brand, Meadow & Mane, was removed on request; real brands
-  replaced it across two batches.) Ursa Major and Attitude each also appear
-  under Skin Care / Non-Toxic Cleaning respectively — same company, a
-  separate real product line, scored independently since the ingredients
-  differ.
-- **Personal Care › Oral Care** (new subcategory, 2) — Redmond, Zebra.
-- **Personal Care › Makeup** (new subcategory, 3) — A'del Natural Cosmetics
-  (moved here from Skin Care — same brand, same score), ILIA, OGEE. ILIA's
+  Casa Organics, Earthley, Nimi, The Ordinary, Evereden, Weleda, VanMan,
+  Babo Botanicals, Tubby Todd, Pipette, Mustela, Frøya Organics, Blissoma,
+  OSEA Malibu, Chagrin Valley Soap & Salve, Activist Skincare, Young
+  Goose, Sun and Moon Natural Skincare (the last two from "Three brands
+  named directly" below; the four before that from the Sustainably Kind
+  Living batch — see that section below for
+  details). The Ordinary/Evereden/
+  Weleda/VanMan batch: The Ordinary is scored as a transparency-and-efficacy
+  brand rather than a "clean" one (best-in-class ingredient-percentage
+  disclosure, but flagged synthetic irritants and a 2.1/5 corporate
+  Trustpilot score); Evereden's EWG Verified status is confirmed directly on
+  EWG's own database, but the brand tests on animals in mainland China and
+  isn't cruelty-free certified; Weleda's NATRUE certification is confirmed
+  on both Weleda's and NATRUE's own sites, with its biodynamic-sourcing
+  story noted as uncertified; VanMan carries no third-party certification at
+  all and isn't vegan (tallow, beeswax, honey), but has a large, genuinely
+  positive independent review base. A later baby/family batch (Babo
+  Botanicals, Tubby Todd, Pipette, Mustela) came from brands you suggested
+  through the live `/suggest` form: Babo Botanicals holds a real,
+  independently-confirmed EWG VERIFIED seal, but independent third-party lab
+  testing (Lead Safe Mama, 2025) found detectable lead, cadmium, and arsenic
+  in three of its EWG-Verified products, including two baby sunscreens —
+  worth knowing regardless of the certification; Tubby Todd's flagship
+  ointment rates Low Hazard on EWG, but a minority of reviews report rashes
+  from its body-wash line, and its claimed Leaping Bunny status couldn't be
+  independently re-confirmed (leapingbunny.org returned server errors);
+  Pipette is widely described as "EWG Verified" by the brand and third-party
+  sites, but that badge did not appear on EWG's own product or
+  verified-program pages during this research, so it isn't badged here;
+  Mustela has the strongest directly-confirmed certification of the four
+  (a dozen-plus EWG VERIFIED products) but PETA states outright it hasn't
+  signed PETA's cruelty-free pledge. Frøya Organics (added from a direct
+  suggestion) discloses ingredients and runs a public SkinSAFE allergen
+  listing, but isn't USDA Organic/Ecocert certified despite its "Organics"
+  name, never discloses an actual manufacturing location, and shows a stark
+  split between a 4.7/5 Trustpilot average and a 2.4/5 independent
+  Thingtesting score plus 50 BBB complaints over three years.
+- **Personal Care › Hair Care** (13) — Attitude, Ursa Major, Sienna
+  Naturals, Nécessaire, Roz, Prose, Curlsmith, VERB, AG Care, Monat,
+  Innersense Organic Beauty, Rahua, OUAI. (Its one fictional brand, Meadow &
+  Mane, was removed on request; real brands replaced it across three
+  batches.) Ursa Major and Attitude each also appear under Skin Care /
+  Non-Toxic Cleaning respectively — same company, a separate real product
+  line, scored independently since the ingredients differ. Innersense holds
+  real B Corp and Leaping Bunny certifications but has surprisingly thin
+  independent review coverage for its market tenure; Rahua's Amazonian
+  sourcing story is specific but self-reported (no named third-party
+  auditor), and its 2.4/5 Trustpilot rating reflects real, current
+  customer-service complaints; OUAI isn't formulated as a clean-ingredient
+  brand — EWG's own hazard data for its tracked products comes back
+  Moderate rather than Low — and it's now owned by Procter & Gamble
+  (acquired 2021).
+- **Personal Care › Oral Care** (4) — Redmond, Zebra, Primals, Suri. Primals
+  makes bamboo-handled, boar/horse-bristle toothbrushes — a genuinely
+  plastic/nylon/BPA/PFAS-free material choice by construction, though its
+  "1 million humans, 5,000+ clinicians" marketing stats have no cited source
+  and its "ethically sourced" bristle claim has no documentation. Suri is
+  the strongest of this pair: a real, B Lab-audited B Corp certification
+  (88.9/100), a repairable non-sealed handle, and an actual mail-back
+  composting program for brush heads — offset by a documented independent
+  test reporting a ~6-month brush failure and a premium price ($122-$142)
+  that's the weakest pillar in its score.
+- **Personal Care › Makeup** (8) — A'del Natural Cosmetics
+  (moved here from Skin Care — same brand, same score), ILIA, OGEE, Araza
+  Beauty, Lauren Brooke Cosmetiques, River Organics, Piper Blue, Axiology
+  (the last five from the Sustainably Kind Living batch — see that section
+  below). ILIA's
   Leaping Bunny status is corroborated by an independent cruelty-free
   directory rather than confirmed directly on leapingbunny.org (which
   returned server errors during research) — worth re-checking before
@@ -186,9 +248,20 @@ anywhere in the seed data. By subcategory:
   the certifying bodies' own sites.
 - **Personal Care › Feminine Products** (4) — Cora, Rael, LOLA, The Honey Pot.
 - **Personal Care › Intimacy Products** (3) — Maude, Good Clean Love, Coconu.
+- **Personal Care › Fragrance** (new subcategory, 6) — Abel, Henry Rose,
+  Heretic Parfum, The 7 Virtues, Vyrao, For Strange Women. From the
+  Sustainably Kind Living batch — see that section below for details.
+- **Personal Care › Nail Polish** (new subcategory, 16) — Habit Cosmetics,
+  786 Cosmetics, Ten Over Ten, Butter London, Nails Inc, Spa Ritual, Kure
+  Bazaar, Mischo Beauty, Zoya, Nailtopia, Jolie Vegan, 10 Free Life, Ella +
+  Mila, Essie, Sally Hansen Good.Kind.Pure, Pear Nova. From the
+  Sustainably Kind Living batch — see that section below for details.
 - **Clothing › Natural Fabrics** (7) — Pact, Quince, Ryker, NADS, Woolx, Aizome, Q for Quinn (organic-cotton and Responsible Wool Standard-certified basics — a real, separate company from Quinn Snacks under Food › Clean Snacks, not the same brand under two names).
 
-**85 real brands total.** An earlier pass seeded 6 fictional placeholder
+**133 real brands total** (99 before the Sustainably Kind Living batch, 130
+after it, then 3 more named directly — Biohacking Bestie, Young Goose, Sun
+and Moon Natural Skincare — see those sections below). An earlier pass
+seeded 6 fictional placeholder
 brands (Wildroot Provisions, Hearth & Honey, Sunstead Kitchen, Amber Grove
 in Clean Snacks; Meadow & Mane in Hair Care; Willow Cycle Co. in Feminine
 Products) left over from the original prototyping round — these were
@@ -240,10 +313,10 @@ vague ("whenever possible," no named testing lab, no third-party
 certification) or where independent reviews were more skeptical than the
 brand's own marketing, the score and the "why it's clean" copy say so
 directly. Quince, Woolx, Cymbiotika, Just Ingredients, Arrae, Prima, Poppi,
-and Native all land at "Glane Considered" or "Needs Improvement" for
+and Native all land at "Forager Considered" or "Needs Improvement" for
 exactly this reason — including Native and The Honey Pot, both mainstream
 brands with real independent-review caveats or public controversies behind
-their scores — it's the Glane Score doing its job, not a placeholder.
+their scores — it's the Forager Score doing its job, not a placeholder.
 Prose, VERB, and Monat are this batch's versions of the same pattern:
 real independent-review gaps (Prose, VERB) or a documented class-action
 and MLM controversy (Monat) pull the score down rather than the "clean"
@@ -257,7 +330,7 @@ reviews"), and the brand list said "Star ratings are from real users."
 That was wrong — this MVP has no review-submission flow (see "What's
 deliberately left out" below), so those numbers were estimates made
 during research, not real user reviews. Every brand now shows "Not yet
-rated" until Glane actually has reviews to show. If you want seed
+rated" until Forager actually has reviews to show. If you want seed
 ratings back for demo purposes, they should be clearly labeled as
 placeholder data, not presented as real.
 
@@ -272,13 +345,13 @@ separately, that the weighting itself was too punishing toward small
 brands without a compliance budget for published lab reports — see the
 next section.
 
-## Glane Score weighting was rebalanced
+## Forager Score weighting was rebalanced
 
 The original weights (Ingredient Integrity 30% / Material & Sourcing 20%
 / Transparency 15% / Community Trust 20% / Accessibility 15%) meant a
 brand with genuinely excellent ingredients but no independently-published
 proof of it — common for small, newer, or bootstrapped brands — could get
-capped in the 70s-low-80s. At your direction, `glane_score.py`'s
+capped in the 70s-low-80s. At your direction, `forager_score.py`'s
 `DEFAULT_WEIGHTS` now reads **Ingredient Integrity 40% / Material &
 Sourcing 20% / Transparency 10% / Community Trust 20% / Accessibility
 10%**, and the two category overrides (Protein Powders, Clothing/Natural
@@ -308,7 +381,7 @@ until something hit 90. That re-review cut both ways, honestly:
   which is more mixed than its EWG Verified ingredient certification
   alone would suggest.
 
-**No brand currently reaches "Glane Gold" (90+), even after this
+**No brand currently reaches "Forager Gold" (90+), even after this
 rebalance and re-review.** The top score in the dataset is Earth Harbor
 Naturals at 86. That's not a bug being left unfixed — it's the honest
 result of actually re-checking the highest scorers rather than inflating
@@ -317,6 +390,127 @@ Gold more easily, the honest levers are: keep researching until a brand's
 real profile is genuinely excellent across all five pillars, or
 deliberately lower the Gold cutoff below 90 (a labeling change, not a
 correctness one) — happy to do either on your call.
+
+## Forager Score weighting was rebalanced again — this time it's the rubric, not just the weights
+
+Your direction this time was specific: more weight should go to simple,
+real ingredients — animal-based, ancestral, high-quality, regenerative,
+pasture-raised — not to a brand being "vegan" or "eco-conscious." That's a
+different kind of change than the first rebalance above. The weights did
+move again — `DEFAULT_WEIGHTS` is now **Ingredient Integrity 45% /
+Material & Sourcing 25% / Transparency 10% / Community Trust 15% /
+Accessibility 5%**, with the Protein Powders and Clothing/Natural Fabrics
+overrides shifted the same direction — but the more important change is to
+what Ingredient Integrity and Material & Sourcing actually reward.
+
+Both pillars used to treat "no synthetic ingredients" as the whole
+ingredient-quality story, which left no way to give credit for simple,
+whole, ancestral, or regeneratively-farmed ingredients as a *positive*
+signal — and it meant "vegan" or "plant-based" framing was doing quiet,
+unearned work as an implicit clean-signal, while animal-derived
+ingredients got flagged as a caveat by default. Both pillars are now
+written to score what an ingredient actually is and how it was actually
+produced: a grass-fed tallow balm and a seed-oil-laden "vegan" alternative
+are judged on those facts, not on which one sounds more modern. This
+applies outside food too — tallow, beeswax, wool, leather, and animal-hair
+bristles are now scored on traceable/humane sourcing the same way
+"grass-fed" is scored for beef, not treated as an ethical minus by
+default. Full rubric language is in `claude/glane-score-methodology.md`.
+
+**This required auditing the existing 99-brand dataset, not just brands
+added going forward**, since the old framing could have quietly
+under-scored brands already in the system. The audit grepped
+`database.py` for "vegan," "plant-based," and "seed oil" mentions and
+manually reviewed every match — including the entire Protein Powders
+subcategory, since animal-vs-plant framing shows up most there — and found
+the dataset already well-calibrated except for two brands whose own
+`why_clean` copy had framed genuinely ancestral ingredients as something
+for "vegan-leaning shoppers" to be cautious about, rather than as the
+quality signal they are:
+
+- **VanMan** — Ingredient Integrity 68→78, Material & Sourcing 55→68.
+  Grass-fed beef tallow, raw beeswax, and honey were previously scored as
+  merely "not synthetic"; now scored as the traditional-fat formulation it
+  actually is. Score moved 62→70, crossing from "Needs Improvement" into
+  "Forager Considered." Transparency (50, unchanged) is the real remaining
+  gap — still no third-party audit behind the "grass-fed" claim, a
+  separate issue from ingredient quality itself.
+- **Primals** — Ingredient Integrity 58→66, Material & Sourcing 50→58.
+  Bamboo-and-animal-hair-bristle construction was previously scored with
+  the bristles' animal origin read as a downside; now scored as the
+  traditional-materials choice it is. Score moved 57→62 — a real
+  improvement, but Transparency (47) still holds it in "Needs
+  Improvement": unsourced scale statistics and no documentation for the
+  "100% Ethically Sourced" bristle claim specifically.
+
+No other brand needed correction under the new rubric. The new top score
+in the dataset is **89** (Earth Harbor Naturals — same brand, same
+evidence, moved up by the reweighting itself since its Ingredient
+Integrity and Material & Sourcing were already strong). Still no brand
+reaches "Forager Gold" (90+).
+
+## Six brands flagged for Gold — real research, not forced scores
+
+A follow-up request named six specific brands expected to score Gold-tier
+(Primally Pure, Lineage Provisions, Taylor Dukes Wellness, Cowboy
+Colostrum, Equip, MASA Chips) and asked that avoiding/testing for
+microplastics, mycotoxins/mold, and glyphosate be explicitly weighted.
+That rubric addition is now in Ingredient Integrity and Transparency's
+definitions (`claude/glane-score-methodology.md`): named, independently
+checkable contaminant testing earns real credit; a self-attested claim
+with no named lab earns partial credit; an independently confirmed
+contaminant finding is treated as a real negative no other pillar can
+outweigh.
+
+Each of the six was then individually researched — not just rescored
+against the new rubric on the numbers already in the database. **None
+reached Gold, and several moved down on genuine new findings, not just
+sideways:**
+
+- **Primally Pure** (85→74, Forager Approved→Forager Considered) — the
+  ingredients themselves are genuinely good (EWG Low Hazard), but an
+  active FTC referral over unsubstantiated 2025 sunscreen-safety
+  marketing (the brand never responded to BBB National Programs' formal
+  inquiry) is a real transparency failure, and Community Trust was
+  brought down to match a thin, mixed record (BBB C+, unresolved
+  complaint).
+- **Lineage Provisions** (83→80, stays Forager Approved) — its named lab
+  (Light Labs) is confirmed real, but the specific claim that a consumer
+  can pull a batch certificate of analysis wasn't confirmable, and
+  multiple independent Trustpilot reviewers describe the same checkout
+  dark pattern (unwanted items silently added to cart).
+- **Taylor Dukes Wellness** (76→~70, stays Forager Considered) — no
+  negative findings, but no third-party review platform presence
+  anywhere (no Trustpilot, no BBB) and an NSF certification claim that
+  couldn't be confirmed on NSF's own site.
+- **Cowboy Colostrum** (78→64, Forager Considered→Needs Improvement) — the
+  sharpest correction. Independent product-safety advocate Tamara Rubin
+  (Lead Safe Mama) lab-tested the Vanilla flavor in early 2026 and found
+  detectable lead and arsenic, on exactly the axis this rebalance was
+  meant to weight.
+- **Equip** (77→71, stays Forager Considered) — its Community Trust
+  problem (a 2.1/5 Trustpilot pattern around undisclosed subscriptions)
+  turned out to be current and ongoing, with the most recent matching
+  complaint dated days before this research, not a resolved legacy
+  issue.
+- **MASA Chips** (81→73, Forager Approved→Forager Considered) — no USDA
+  Organic certification exists despite the "organic corn" claim, and its
+  sister product from the same parent company, Vandy Crisps, was
+  independently lab-tested and found to contain unsafe lead and cadmium
+  levels — not a test of MASA's own chips, but the only independent
+  contaminant data that exists for anything this company makes.
+
+**That last finding also triggered a correction to Vandy Crisps itself**
+(82→65, Forager Approved→Needs Improvement) — not one of the six named, but
+the same research pass that surfaced it made it impossible to leave
+unaddressed. SimpleLab testing commissioned by Lead Safe Mama in October
+2024 found lead and cadmium in Vandy Crisps exceeding the Baby Food
+Safety Act's proposed action levels, with no public brand response found.
+
+The dataset's top score is still **89** (Earth Harbor Naturals) and still
+zero brands reach Forager Gold. Full brand-by-brand evidence, sourcing, and
+the specific before/after pillar numbers are in
+`claude/glane-score-methodology.md`'s implementation notes.
 
 ## Brand review batch — corrections and additions
 
@@ -345,14 +539,178 @@ finding supports it, in either direction):
   unrelated company from the Prima CBD/skincare brand above despite the
   shared name; kept distinguishable by name and slug).
 
+## Sustainably Kind Living batch — 31 new brands, two new subcategories
+
+A source scan of sustainablykindliving.com surfaced real, currently-operating
+clean-lifestyle brands not yet in Forager. After research (same evidence-first
+discipline as everything above, run across 8 parallel research passes plus
+follow-up verification), 31 of 32 candidates were added — bringing the total
+from 99 brands to 130:
+
+- **Skin Care** (4 new): Blissoma, OSEA Malibu, Chagrin Valley Soap & Salve,
+  Activist Skincare.
+- **Makeup** (5 new): Araza Beauty, Lauren Brooke Cosmetiques, River
+  Organics, Piper Blue, Axiology.
+- **Fragrance** (6 brands — new subcategory under Personal Care): Abel,
+  Henry Rose, Heretic Parfum, The 7 Virtues, Vyrao, For Strange Women.
+- **Nail Polish** (16 brands — new subcategory under Personal Care): Habit
+  Cosmetics, 786 Cosmetics, Ten Over Ten, Butter London, Nails Inc, Spa
+  Ritual, Kure Bazaar, Mischo Beauty, Zoya, Nailtopia, Jolie Vegan, 10 Free
+  Life, Ella + Mila, Essie, Sally Hansen Good.Kind.Pure, Pear Nova.
+
+Both new subcategories use the default pillar weights (45/25/10/15/5) — no
+category-specific override, same treatment as Makeup and Oral Care when
+they were added.
+
+**One candidate deliberately excluded:** Sana Jardin was researched and
+scored, but its own site currently shows it's no longer accepting orders.
+Since every brand page links straight to the brand's purchase page, listing
+a non-operating brand would actively mislead users — it was left out rather
+than force an addition.
+
+**The sharpest findings from this batch** (reported plainly, not softened,
+per the project's standing discipline that an independent negative finding
+can't be offset by other pillars or by the brand's own marketing):
+
+- **Nails Inc** markets a "silicone-free, 21-free" line, but the brand's own
+  published ingredient list for that exact product includes Dimethicone and
+  Trimethylsiloxysilicate — both silicones. That's the brand's own
+  disclosure contradicting its own marketing, not an unconfirmed claim.
+- **Nailtopia** markets itself as clean/non-toxic, but EWG Skin Deep rates 7
+  of the 9 Nailtopia products it tracks "High Hazard," with zero rated "Low
+  Hazard."
+- **Kure Bazaar**'s own authorized retailer states directly that current
+  in-stock bottles can't be guaranteed to meet the brand's marketed
+  "10-Free" standard — a retailer-confirmed inconsistency, not a critic's
+  inference.
+- **Essie** and **Sally Hansen Good.Kind.Pure** both market vegan/cruelty-free
+  language that an independent cruelty-free reviewer directly disputes;
+  Sally Hansen's parent company, Coty, is independently documented as
+  testing on animals where legally required.
+- **Zoya** has a severe, current Trustpilot pattern (1.5/5 from 34 reviews,
+  91% one-star) describing unfulfilled orders and unprocessed refunds —
+  independent of ingredient quality, and weighted accordingly.
+- **Henry Rose** has the strongest verified certification stack of any
+  fragrance brand in this batch (EWG Verified, Leaping Bunny, Cradle to
+  Cradle Gold) but also the worst independently-documented Community
+  Trust (BBB rates it F).
+- Five brands in this batch — 10 Free Life, Essie, Kure Bazaar, Nails Inc,
+  Nailtopia, and Sally Hansen Good.Kind.Pure — score below the 50-point
+  Ingredient Integrity floor and land in "Needs Improvement" regardless of
+  their other pillars.
+
+Several factual corrections were also made against the source roundup's own
+claims, where current brand reality differs: Habit Cosmetics is ~90%
+plant-based today, not 75%; 786 Cosmetics markets "21-free," not "3-free"
+(though the 21 items are never itemized); Essie's current line is 8-free,
+not the commonly-repeated 10-free; Zoya has moved from "5-free" to what it
+now calls "Big 12 Free."
+
+## Three brands named directly: Biohacking Bestie, Young Goose, Sun and Moon Natural Skincare
+
+A follow-up request named three specific brands (133 brands total now).
+All three land at "Needs Improvement" — not because anything bad was
+found, but because none of them has much independently verifiable
+evidence behind its claims yet:
+
+- **Biohacking Bestie** (Food › Supplements) — a targeted-formula
+  supplement line from Aggie Lal, a real, publicly identifiable wellness
+  podcast host. On-site badges claim GMP, an "FDA Registered Facility,"
+  and "NSF" status, but none names a specific registration number or
+  which NSF program applies (NSF runs several distinct certification
+  programs — GMP registration and Certified for Sport aren't
+  interchangeable), and none could be independently confirmed on NSF's or
+  the FDA's own public registries. "Free from the Nasty 12" is the
+  brand's own defined exclusion list, not a standardized industry term.
+  "3rd Party Tested for Safety" is claimed with no lab named and no
+  accessible certificate of analysis. Community Trust is thin and mostly
+  unconfirmable (Trustpilot has a page for the brand that couldn't be
+  loaded during research; a review aggregator shows only 2 reviews).
+  Worth knowing before ordering: a 15% restocking fee on returns, and
+  international orders ship with customs/duties unpaid by the brand and
+  no refund for customs seizures.
+- **Young Goose** (Personal Care › Skin Care) — a premium "longevity
+  skincare" line built around NAD+ precursors, peptides, resveratrol, and
+  exosomes. EWG Skin Deep independently rates 5 of its products directly
+  on EWG's own database: 3 Low Hazard, 2 Moderate Hazard, with EWG itself
+  flagging "Fair"/"Limited" underlying data. Worth stating plainly on
+  exosomes, its most-marketed ingredient: independent dermatologists
+  quoted by NBC News (2026) describe them as promising but
+  under-regulated — no exosome cosmetic product has FDA approval, the FDA
+  issued a 2020 warning specifically about misleading efficacy claims for
+  regenerative products containing exosomes, and whether exosomes even
+  stay stable in an over-the-counter formula is called "unknown and
+  fairly unlikely" by dermatologists interviewed. No Leaping Bunny or
+  PETA cruelty-free certification was found. Independent review coverage
+  is thin and mixed — alongside positive before/after write-ups, a
+  minority of reviewers report irritation or eczema flare-ups from
+  specific products.
+- **Sun and Moon Natural Skincare** (Personal Care › Skin Care) — a
+  small, handmade line built on grass-fed beef tallow and essential oils
+  rather than synthetic preservatives. Under the current rubric (see
+  "Forager Score weighting was rebalanced again" above), that ancestral,
+  whole-ingredient formulation earns real credit on its own terms, the
+  same treatment as VanMan and Primals. It's also the least independently
+  documented brand added in any batch so far: no founder name, no named
+  farm or sourcing region beyond "grass-fed," no full published INCI
+  ingredient list, no EWG listing, no certification, and no Trustpilot,
+  BBB, or other independent review-platform presence found anywhere — its
+  only visible sales channels are its own Shopify store and a few
+  marketplace listings (eBay, Mercari) with no aggregated rating shown.
+  Genuinely the most affordable brand added in a while ($6.50–$40).
+
+## Processing-level and seed-oil-free badges (Food category only)
+
+After reviewing a competitor app, Olive (oliveapp.com — see
+`claude/olive-methodology-analysis.md` in the project docs), one pattern
+was worth adopting on top of Forager's own scoring, not instead of it: a
+glanceable badge that tells you at a glance whether a food is whole,
+minimally processed, or ultra-processed, and whether it's free of seed
+oils — without waiting to read the full "Why it's clean" writeup.
+
+Two new fields were added, `processing_level` and `seed_oil_free`, and
+they show up as badges on both the category browse pages and the brand
+detail page, styled distinctly from certification badges (sage/forest for
+positives, a plain terracotta-tinted caution — not a hazard warning — for
+"Ultra-processed" and "Contains Seed Oils").
+
+**This is an editorial display layer, not a scoring change.** Neither
+field feeds into `compute_score()` in `forager_score.py`. The Forager Score
+itself is unchanged — same five weighted pillars, same formula. These are
+just honest, glanceable tags layered on top, the same way a nutrition
+label sits next to (not instead of) a store's own quality standards.
+
+**Why Food only, not every category.** The two fields were scoped to the
+Food category specifically after researching Blissoma, a Personal Care
+brand that uses seed oils deliberately, as a positive whole-plant carrier
+oil ingredient. That's the opposite of what "seed oil free" signals in a
+food/cooking-oil context. Rather than force a food-specific framework
+(NOVA-style processing levels, seed-oil avoidance) onto categories where
+it doesn't map cleanly — personal care, clothing, household — both fields
+are left `NULL` outside Food, and the badges simply don't render for
+those brands.
+
+**Coverage.** All 39 Food-category brands were reviewed; 35 were
+confidently classified using evidence already present in their existing
+research (`why_clean` and `badges` copy). Four supplement brands —
+Arrae, Biohacking Bestie, Cymbiotika, and Puori — were deliberately left
+unclassified for `processing_level` rather than guessed, because their
+existing research didn't describe ingredient composition in enough
+detail to responsibly assign a processing tier. `seed_oil_free` is set
+for brands whose research explicitly confirms or contradicts seed-oil
+use; it's `NULL` (no badge shown) for brands where that wasn't
+established either way.
+
 ## Where a low score is about missing proof, not bad ingredients
 
 Brand detail pages now show a distinct callout — separate from the "Why
 it's clean" write-up — whenever a real gap in independent verification
 (no named testing lab, no third-party certification found, a Trustpilot
 score that doesn't match the marketing, etc.) is a material reason the
-score isn't higher. 26 brands currently carry this flag, including Q for
-Quinn, Arrae, Cora, Rael, LOLA, and now ILIA. It's meant to make the "why isn't
+score isn't higher. 40 brands currently carry this flag, including Q for
+Quinn, Arrae, Cora, Rael, LOLA, ILIA, The Ordinary, Evereden, Weleda, VanMan,
+Babo Botanicals, Tubby Todd, Pipette, Mustela, Innersense, Rahua, OUAI, and
+now Frøya Organics, Primals, and Suri. It's meant to make the "why isn't
 this brand scoring higher" question answerable from the product page
 itself, not just from asking directly the way you did with MASA Chips
 and Lineage Provisions.
@@ -374,7 +732,7 @@ re-ranks the brands in that subcategory by whichever pillar (or price
 tier) you picked, then shows the top match plus two runners-up. Try the
 same subcategory with different priorities (e.g. `/quiz/food/clean-snacks`
 → Cleanest ingredients vs. Budget-friendly) and you'll get different top
-picks, because it's a real computation over `glane_score.py`'s pillar
+picks, because it's a real computation over `forager_score.py`'s pillar
 data, not a canned recommendation.
 
 ## Suggest a brand
@@ -396,19 +754,32 @@ delete the row, it just marks it handled so it drops out of the "next to
 review" view.
 
 This intentionally mirrors the same honesty discipline as the rest of the
-app: a user telling Glane about a brand is a lead, not a publish trigger.
+app: a user telling Forager about a brand is a lead, not a publish trigger.
+
+**The flow has now been used for real, twice**: an initial batch of seven
+(Innersense, Rahua, OUAI, Babo Botanicals, Tubby Todd, Pipette, Mustela)
+and a follow-up batch of three (Frøya Organics, Primals, Suri) were
+submitted through the live `/suggest` form on the deployed app, researched
+the same way as every other brand here, and added to Skin Care, Hair Care,
+and Oral Care — see "Where the brand data comes from" above for what the
+research found on each. The Primals/Suri submission also doubled as a
+naming disambiguation exercise: "Primals" isn't an obvious brand name on
+its own, and there's a separate, unrelated company ("Primal Life
+Organics") that also sells a toothbrush — research confirmed which one the
+suggestion actually pointed to (primals.shop, a bamboo/boar-bristle
+toothbrush maker) before anything was added.
 
 ## What's here
 
 - `app.py` — routes: home, category select (generic — works for any active
   category via `/<category_slug>`), brand browse (with sort) at
   `/<category_slug>/<subcategory_slug>`, brand detail (ranked by real
-  composite Glane Score, not a raw pillar), a real **"Start choosing"
+  composite Forager Score, not a raw pillar), a real **"Start choosing"
   quiz** at `/quiz` (see below), a public **"Suggest a brand"** form at
-  `/suggest` (see below), and an **unauthenticated** admin CRUD at `/admin`
-  for adding/editing/deleting brands plus a suggestion review queue at
-  `/admin/suggestions`.
-- `glane_score.py` — the actual scoring engine: 5-pillar weighted average,
+  `/suggest` (see below), and an **HTTP Basic Auth-gated** admin CRUD at
+  `/admin` for adding/editing/deleting brands plus a suggestion review queue
+  at `/admin/suggestions` (see "Auth on `/admin`" below for setup).
+- `forager_score.py` — the actual scoring engine: 5-pillar weighted average,
   per-subcategory weight overrides (Protein Powders and Clothing/Natural
   Fabrics are wired up as the two examples from the methodology doc), tier
   assignment (Gold/Approved/Considered/Needs Improvement), and an Ingredient
@@ -446,7 +817,7 @@ priority order:
    **Set real credentials before deploying anywhere public** — `ADMIN_USERNAME`
    and `ADMIN_PASSWORD` as environment variables on your host (see "Deploying
    it" above). Without them set, it falls back to `admin` /
-   `glane-admin-changeme`, which is fine for `python app.py` on your own
+   `forager-admin-changeme`, which is fine for `python app.py` on your own
    machine but not safe to leave in place on a real URL. This is Basic Auth
    over HTTP, not a real login system — adequate for keeping casual visitors
    and search crawlers out of the admin panel during a feedback round, not a

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>{{ 'Edit' if brand else 'New' }} Brand · Glane Admin</title>
+  <title>{{ 'Edit' if brand else 'New' }} Brand · Forager Admin</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -43,7 +43,7 @@
       <textarea name="why_clean" rows="3">{{ brand['why_clean'] if brand else '' }}</textarea>
     </label>
 
-    <div style="border-top:1px solid #E6DFC9; padding-top:10px; font-weight:700; font-size:13px;">Glane Score pillars (0–100)</div>
+    <div style="border-top:1px solid #E6DFC9; padding-top:10px; font-weight:700; font-size:13px;">Forager Score pillars (0–100)</div>
     <label>Ingredient Integrity
       <input name="ingredient_integrity" type="number" min="0" max="100" required value="{{ brand['ingredient_integrity'] if brand else '' }}">
     </label>

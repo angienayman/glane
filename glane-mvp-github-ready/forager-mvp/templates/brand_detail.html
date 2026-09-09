@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
-{% block title %}{{ brand['name'] }} · Glane{% endblock %}
+{% block title %}{{ brand['name'] }} · Forager{% endblock %}
 {% block body %}
 <div class="shell">
   <div class="header">
@@ -21,6 +21,14 @@
       </div>
     </div>
 
+    {% if brand['badges'] or brand['processing_level'] or brand['seed_oil_free'] is not none %}
+    <div class="badge-row">
+      {% if brand['processing_level'] %}<div class="badge badge-processing badge-processing-{{ brand['processing_level']|lower|replace(' ', '-') }}">{{ brand['processing_level'] }}</div>{% endif %}
+      {% if brand['seed_oil_free'] == 1 %}<div class="badge badge-seed-oil">Seed Oil Free</div>{% elif brand['seed_oil_free'] == 0 %}<div class="badge badge-caution">Contains Seed Oils</div>{% endif %}
+      {% for badge in brand['badges'] %}<div class="badge">{{ badge }}</div>{% endfor %}
+    </div>
+    {% endif %}
+
     <div class="card" style="display:flex; align-items:center; gap:14px;">
       {% if brand['rating_avg'] %}
       <div class="serif" style="font-size:32px; font-weight:700;">{{ brand['rating_avg'] }}</div>
@@ -28,7 +36,7 @@
         <div style="font-size:12px; color:#676B5C;">{{ brand['rating_count'] }} reviews</div>
       </div>
       {% else %}
-      <div class="not-rated">Not yet rated — newly added to Glane.</div>
+      <div class="not-rated">Not yet rated — newly added to Forager.</div>
       {% endif %}
       <div style="margin-left:auto; font-size:11px; font-weight:700; color:#24402C; background:#E4EEDB; padding:6px 10px; border-radius:10px; text-align:center;">#{{ rank }} in<br>{{ brand['sub_name'] }}</div>
     </div>
@@ -38,7 +46,7 @@
         {{ m.score_ring(brand['score'], brand['tier_color'], size=64, stroke=6, font_size=18) }}
         <div style="display:flex; flex-direction:column; gap:5px;">
           <div style="display:flex; align-items:center; gap:8px;">
-            <div style="font-size:13.5px; font-weight:700;">Glane Score</div>
+            <div style="font-size:13.5px; font-weight:700;">Forager Score</div>
             <div class="tier-pill" style="color:{{ brand['tier_color'] }}; background:{{ brand['tier_color'] }}22;">{{ brand['tier_name'] }}</div>
           </div>
           <div style="font-size:11.5px; line-height:1.5; color:#676B5C;">Our proprietary read on ingredients, sourcing, transparency, community trust &amp; accessibility.</div>
@@ -88,7 +96,7 @@
     </div>
 
     <div class="empty-state" style="padding:8px 0;">
-      {% if not brand['rating_avg'] %}Reviews aren't live yet — coming once Glane has real users. {% endif %}This brand ranks #{{ rank }} in {{ brand['sub_name'] }} by Glane Score today.
+      {% if not brand['rating_avg'] %}Reviews aren't live yet — coming once Forager has real users. {% endif %}This brand ranks #{{ rank }} in {{ brand['sub_name'] }} by Forager Score today.
     </div>
 
   </div>

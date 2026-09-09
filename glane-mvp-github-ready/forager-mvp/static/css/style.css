@@ -71,8 +71,8 @@ a:hover { color: var(--action-dark); }
   padding: 28px 20px 10px;
 }
 
-.brand-lockup { display: flex; align-items: center; gap: 9px; }
-.logo-wordmark { height: 30px; width: auto; display: block; }
+.brand-lockup { display: flex; align-items: center; gap: 8px; }
+.brand-wordmark { font-family: 'Playfair Display', 'Lora', serif; font-size: 23px; font-weight: 700; color: var(--forest-700); letter-spacing: -0.01em; }
 
 .back-row { display: flex; align-items: center; gap: 12px; padding: 28px 20px 4px; }
 .back-row .title { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
@@ -155,6 +155,18 @@ a:hover { color: var(--action-dark); }
 
 .badge-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .badge { font-size: 10px; font-weight: 700; color: var(--forest-500); background: var(--sage-100); padding: 3px 9px; border-radius: 8px; letter-spacing: 0.01em; }
+
+/* Processing-level and seed-oil tags: glanceable editorial flags, styled
+   distinctly from certification badges above. Whole-ingredient and
+   seed-oil-free read as clear positives (sage/forest); ultra-processed
+   and contains-seed-oils read as a plain, non-alarming caution
+   (terracotta tint, same family as the verification-note flag) rather
+   than a hazard warning -- these are honest disclosures, not scores. */
+.badge-processing-whole-ingredient { color: var(--forest-500); background: var(--sage-100); border: 1px solid var(--sage); }
+.badge-processing-minimally-processed { color: var(--ink-muted); background: var(--surface-sage); }
+.badge-processing-ultra-processed { color: var(--action-dark); background: var(--action-tint); }
+.badge-seed-oil { color: var(--forest-500); background: var(--sage-100); border: 1px solid var(--sage); }
+.badge-caution { color: var(--action-dark); background: var(--action-tint); }
 
 .promo-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--promo-bg); color: var(--promo-fg); padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 700; width: fit-content; }
 

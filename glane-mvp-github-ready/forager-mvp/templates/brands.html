@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
-{% block title %}{{ subcat['name'] }} · Glane{% endblock %}
+{% block title %}{{ subcat['name'] }} · Forager{% endblock %}
 {% block body %}
 <div class="shell">
   <div class="back-row">
@@ -13,11 +13,11 @@
 
   <div class="content">
     <div class="filter-row">
-      <a class="filter-chip {{ 'active' if sort == 'score' }}" href="?sort=score">Top Glane Score</a>
+      <a class="filter-chip {{ 'active' if sort == 'score' }}" href="?sort=score">Top Forager Score</a>
       <a class="filter-chip {{ 'active' if sort == 'price' }}" href="?sort=price">Price: Low to High</a>
       <a class="filter-chip {{ 'active' if sort == 'reviews' }}" href="?sort=reviews">Most Reviewed</a>
     </div>
-    <div class="section-sub" style="margin-top:-10px;">Glane Score is our proprietary read on ingredients, sourcing, transparency, community trust &amp; accessibility. Star ratings will show real user reviews once Glane has them — none are live yet.</div>
+    <div class="section-sub" style="margin-top:-10px;">Forager Score is our proprietary read on ingredients, sourcing, transparency, community trust &amp; accessibility. Star ratings will show real user reviews once Forager has them — none are live yet.</div>
 
     {% if brands|length == 0 %}
     <div class="empty-state">No brands here yet — check back soon, or suggest one from the admin panel.</div>
@@ -37,6 +37,8 @@
           <a href="{{ url_for('brand_detail', slug=b['slug']) }}" style="color:inherit; display:flex; flex-direction:column; gap:6px;">
             <div class="brand-name">{{ b['name'] }}</div>
             <div class="badge-row">
+              {% if b['processing_level'] %}<div class="badge badge-processing badge-processing-{{ b['processing_level']|lower|replace(' ', '-') }}">{{ b['processing_level'] }}</div>{% endif %}
+              {% if b['seed_oil_free'] == 1 %}<div class="badge badge-seed-oil">Seed Oil Free</div>{% elif b['seed_oil_free'] == 0 %}<div class="badge badge-caution">Contains Seed Oils</div>{% endif %}
               {% for badge in b['badges'] %}<div class="badge">{{ badge }}</div>{% endfor %}
             </div>
           </a>

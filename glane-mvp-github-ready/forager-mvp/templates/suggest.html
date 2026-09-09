@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Suggest a Brand · Glane{% endblock %}
+{% block title %}Suggest a Brand · Forager{% endblock %}
 {% block body %}
 <div class="shell">
   <div class="back-row">
@@ -23,7 +23,7 @@
     {% else %}
     <div class="eyebrow">Not added automatically</div>
     <div class="card" style="background:var(--surface-sage); border-color:transparent;">
-      <div style="font-size:12.5px; line-height:1.6; color:var(--ink);">Every brand on Glane is individually researched — real sourcing, real testing claims, real reviews — before it's scored and published. Suggestions go into a review queue first; nothing gets added just because it was submitted.</div>
+      <div style="font-size:12.5px; line-height:1.6; color:var(--ink);">Every brand on Forager is individually researched — real sourcing, real testing claims, real reviews — before it's scored and published. Suggestions go into a review queue first; nothing gets added just because it was submitted.</div>
     </div>
 
     <form class="suggest-form" method="post" action="{{ url_for('suggest_brand') }}">

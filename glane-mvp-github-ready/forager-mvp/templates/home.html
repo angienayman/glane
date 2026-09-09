@@ -1,11 +1,17 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
-{% block title %}Glane{% endblock %}
+{% block title %}Forager{% endblock %}
 {% block body %}
 <div class="shell">
   <div class="header">
     <div class="brand-lockup">
-      <img src="{{ url_for('static', filename='img/logo-wordmark.png') }}" alt="Glane" class="logo-wordmark">
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="var(--forest-700)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11.7 21.2C8.1 19.4 4.6 15.3 5.1 10.6C5.5 6.8 8.2 3.4 12.3 2.3C15.6 3.9 18.7 7.1 18.5 11.2C18.3 15.7 15.1 19.6 11.7 21.2Z"/>
+        <path d="M11.9 20.6C11.6 17 11.9 13.4 12.4 10.8"/>
+        <path d="M12.4 10.8C13.6 9 15.6 7.3 17.3 6.1"/>
+        <path d="M12.1 14.6C10.9 13.5 9.4 12.6 8.1 12.2"/>
+      </svg>
+      <div class="brand-wordmark">Forager</div>
     </div>
   </div>
 
@@ -65,7 +71,7 @@
     <div>
       <div class="eyebrow">Today's rankings</div>
       <div class="section-title" style="margin-top:6px;">Top-scoring picks</div>
-      <div class="section-sub">Ranked by Glane Score right now</div>
+      <div class="section-sub">Ranked by Forager Score right now</div>
       <div class="brand-list" style="margin-top:12px;">
         {% for b in picks %}
         <a class="card brand-card" href="{{ url_for('brand_detail', slug=b['slug']) }}" style="color: inherit;">

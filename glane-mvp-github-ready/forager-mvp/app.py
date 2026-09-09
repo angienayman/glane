@@ -2,17 +2,17 @@ import os
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, abort, Response
 from database import get_db, init_db
-from glane_score import compute_score, PILLARS, weights_for
+from forager_score import compute_score, PILLARS, weights_for
 
 app = Flask(__name__)
 
 # Basic HTTP auth on /admin and /admin/suggestions. Set ADMIN_USERNAME and
 # ADMIN_PASSWORD as real environment variables before deploying anywhere
 # reachable by people other than you — without them set, this falls back to
-# admin/glane-admin-changeme for local development only, which is NOT safe
+# admin/forager-admin-changeme for local development only, which is NOT safe
 # to leave in place on a public URL.
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "glane-admin-changeme")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "forager-admin-changeme")
 
 
 def require_admin_auth(view):
@@ -23,7 +23,7 @@ def require_admin_auth(view):
             return Response(
                 "Admin access requires a username and password.",
                 401,
-                {"WWW-Authenticate": 'Basic realm="Glane Admin"'},
+                {"WWW-Authenticate": 'Basic realm="Forager Admin"'},
             )
         return view(*args, **kwargs)
 
@@ -49,6 +49,8 @@ def brand_view(row, subcategory_slug):
         "rating_count": row["rating_count"],
         "why_clean": row["why_clean"],
         "verification_note": row["verification_note"],
+        "processing_level": row["processing_level"],
+        "seed_oil_free": row["seed_oil_free"],
     }
 
 
@@ -61,7 +63,7 @@ def home():
            FROM brands JOIN subcategories ON brands.subcategory_id = subcategories.id"""
     ).fetchall()
     db.close()
-    # rank by the actual composite Glane Score, not a single raw pillar
+    # rank by the actual composite Forager Score, not a single raw pillar
     all_picks = [dict(brand_view(r, r["sub_slug"]), sub_name=r["sub_name"]) for r in all_rows]
     picks = sorted(all_picks, key=lambda b: b["score"], reverse=True)[:3]
     return render_template(
@@ -284,7 +286,7 @@ def brand_detail(slug):
     db.close()
     brand = brand_view(row, row["sub_slug"])
     brand["sub_name"] = row["sub_name"]
-    # rank by the actual composite Glane Score, not a single raw pillar
+    # rank by the actual composite Forager Score, not a single raw pillar
     # (the same class of bug fixed on the home page — see brand_view()
     # sorting there)
     ranked_ids = [
